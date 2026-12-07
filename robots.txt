@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liqsense.github.io/sitemap.xml
