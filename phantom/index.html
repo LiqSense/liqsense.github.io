@@ -3,25 +3,54 @@
 <meta property="og:title" content="Phantom &amp; wallets guides | LiqSense"><meta property="og:description" content="Beginner guides about phantom &amp; wallets."><meta property="og:url" content="https://liqsense.github.io/phantom/"><meta property="og:type" content="article">
 <meta name="twitter:card" content="summary"><meta name="twitter:site" content="@LiqSense"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="LiqSense Guides">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c7b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ELS%3C/text%3E%3C/svg%3E">
-<style>:root{--bg:#fbfaf7;--text:#1b1f27;--dim:#5f6673;--line:#e7e3d9;--card:#fff;--acc:#0e7c7b;--acc2:#7c5cff;--tip:#f3f8f7}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--text:#e8edf2;--dim:#9aa5b1;--line:#232b36;--card:#131a22;--acc:#3fd0c9;--acc2:#a78bfa;--tip:#11201f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 Charter,'Iowan Old Style',Georgia,serif;-webkit-font-smoothing:antialiased}
-a{color:var(--acc)}header{border-bottom:1px solid var(--line);background:var(--card)}.bar{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;font-family:-apple-system,Segoe UI,Inter,sans-serif}
-.logo{font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.logo span{color:var(--acc)}.bar nav{margin-left:auto;display:flex;gap:12px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}@media(max-width:480px){.bar nav{font-size:13px;gap:10px}}.bar nav a{color:var(--dim);text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:26px 20px 60px}h1,h2,h3,h4{font-family:-apple-system,Segoe UI,Inter,sans-serif;line-height:1.25;letter-spacing:-.01em}
-h1{font-size:34px;margin:.2em 0 .3em}h2{font-size:24px;margin-top:1.8em}h3{font-size:19px;margin-top:1.4em}
-.meta{font:14px -apple-system,Segoe UI,sans-serif;color:var(--dim)}.short{background:var(--tip);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
-.tip{background:var(--tip);border-radius:10px;padding:12px 16px;margin:16px 0}.disc{font:14px/1.5 -apple-system,Segoe UI,sans-serif;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0}
+<style>:root{--bg:#fbfaf7;--text:#1b1f27;--dim:#5f6673;--line:#e7e3d9;--card:#fff;--acc:#0e7c7b;--acc2:#7c5cff;--tip:#eef7f5;
+--warn:#fff6e5;--warnb:#f0b44c;--never:#fdeeee;--neverb:#e5484d;--ex:#eef3ff;--exb:#5b7cfa;--okb:#2fa36b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--text:#e8edf2;--dim:#9aa5b1;--line:#232b36;--card:#131a22;--acc:#3fd0c9;--acc2:#a78bfa;--tip:#10211f;
+--warn:#2a2210;--never:#2a1416;--ex:#141c30}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17.5px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px}header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.bar{max-width:760px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.logo span{color:var(--acc)}
+.bar nav{margin-left:auto;display:flex;gap:12px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}@media(max-width:480px){.bar nav{font-size:13px;gap:10px}}.bar nav a{color:var(--dim);text-decoration:none}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;z-index:9;transition:width .1s}
+main{max-width:760px;margin:0 auto;padding:24px 20px 60px}h1,h2,h3,h4{line-height:1.25;letter-spacing:-.015em}
+h1{font-size:33px;margin:.25em 0 .35em}h2{font-size:23px;margin-top:2em;padding-top:.2em}h3{font-size:19px;margin-top:1.4em}
+p{margin:.8em 0}strong{font-weight:650}
+.meta{font-size:14px;color:var(--dim)}.meta a{color:var(--dim)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.badges span{font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--dim)}
+.badges span b{color:var(--text);font-weight:600}
+.short{background:var(--tip);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:14px;padding:14px 16px;margin:18px 0;font-size:17px}
+.short b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:2px}
+.co{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 15px;margin:18px 0;font-size:16.5px;line-height:1.6;border-left:4px solid var(--acc);background:var(--tip)}
+.co .ci{font-size:20px;line-height:1.3}.co b{margin-right:2px}
+.co.warn{background:var(--warn);border-color:var(--warnb)}.co.never{background:var(--never);border-color:var(--neverb)}.co.ex{background:var(--ex);border-color:var(--exb)}.co.ok{border-color:var(--okb)}
+ol.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+ol.steps li{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0}
+ol.steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+@media(prefers-color-scheme:dark){ol.steps .n{color:#0d1117}}
+ul.need,ul.mist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+ul.need li{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0}ul.need span{color:var(--acc);font-size:18px}
+ul.mist li{display:flex;gap:11px;padding:4px 0;margin:0}ul.mist span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--never);color:var(--neverb);font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:4px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.terms div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15.5px;line-height:1.5}.terms b{display:block;color:var(--acc);margin-bottom:2px}
+.faq{display:grid;gap:8px;margin:12px 0}.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--acc);font-size:20px;line-height:1}.faq details[open] summary:after{content:"–"}.faq details p{margin:0 0 12px;color:var(--dim)}
+.disc{font-size:13.5px;line-height:1.5;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:14px 0}
 code{background:var(--tip);padding:1px 6px;border-radius:5px;font-size:.9em}li{margin:.3em 0}
-.cta{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin:22px 0;text-decoration:none;color:var(--text);font-family:-apple-system,Segoe UI,sans-serif}
-.cta b{display:block;font-size:16px}.cta span{font-size:14px;color:var(--dim)}.cta i{font-style:normal;font-size:26px}.cta em{margin-left:auto;font-style:normal;color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
-.cards{display:grid;gap:12px}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text)}
-.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15.5px;line-height:1.5}
-.clusters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;font-family:-apple-system,Segoe UI,sans-serif}.clusters a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;text-decoration:none;color:var(--text)}
-.hero{font-family:-apple-system,Segoe UI,sans-serif}.hero h1{font-size:36px}.hero p{color:var(--dim);font-size:18px;margin-top:0}
-#q{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px -apple-system,Segoe UI,sans-serif;margin:8px 0 4px}
-footer{border-top:1px solid var(--line);font:14px/1.6 -apple-system,Segoe UI,sans-serif;color:var(--dim)}footer .bar{display:block}
-.toc{font:15px -apple-system,Segoe UI,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:18px 0}.toc a{text-decoration:none}
+.cta{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin:22px 0;text-decoration:none;color:var(--text)}
+.cta b{display:block;font-size:16px}.cta span{font-size:14px;color:var(--dim);line-height:1.45;display:block}.cta i{font-style:normal;font-size:26px}.cta em{margin-left:auto;font-style:normal;color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.cards{display:grid;gap:12px}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15.5px;line-height:1.5}
+.clusters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.clusters a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;text-decoration:none;color:var(--text)}
+.hero h1{font-size:36px}.hero p{color:var(--dim);font-size:18px;margin-top:0}
+#q{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px inherit;margin:8px 0 4px}
+footer{border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--dim)}footer .bar{display:block}
+.toc{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0}.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;padding-left:20px}.toc li{margin:.15em 0}.toc a{text-decoration:none}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}.tbl th{background:var(--tip);font-weight:650}.tbl tr:last-child td{border-bottom:0}
+.top{display:inline-block;margin-top:26px;font-size:14px;color:var(--dim);text-decoration:none}
 </style></head><body>
 <header><div class="bar"><a class="logo" href="/">Liq<span>Sense</span> Guides</a><nav><a href="/phantom/">Phantom</a><a href="/memecoins/">Memecoins</a><a href="/perps/">Perps</a><a href="/canada/">Buying</a></nav></div></header>
 <main><h1>👻 Phantom & wallets</h1><div class="cards"><a class="card" href="/buy-solana-phantom-debit-card/"><h3>How to buy Solana in Phantom with a debit card</h3><p>Learn exactly how to buy Solana (SOL) using a debit card inside the Phantom wallet. Step-by-step guide for beginners.</p></a></div></main>
